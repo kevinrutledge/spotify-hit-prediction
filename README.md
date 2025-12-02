@@ -1,6 +1,6 @@
 # Spotify Hit Prediction
 
-Predicting Billboard Hot 100 hits from audio features and artist metadata. This project validates published benchmarks (85-89% audio-only, 90%+ with artist data) through a three-stage modeling progression.
+Predicting Billboard Hot 100 hits from audio features and artist metadata. This project validates published benchmarks (70-88% audio-only, 90%+ with artist data) through a three-stage modeling progression.
 
 ## Key Results
 
@@ -72,7 +72,7 @@ SPOTIFY_CLIENT_SECRET = 'your_client_secret'
 
 ## Limitations
 
-The 9% error rate reflects factors the model cannot capture are TikTok viral moments (84% of 2024 chart hits), TV/film sync placements, and social contagion effects that create 20-30% random variance in hit success. The augmented model also creates a paradox for talent discovery. It needs artist popularity to work, so it cannot identify breakthrough potential in unsigned artists.
+The 9% error rate reflects factors the model cannot capture: TikTok viral moments (84% of 2024 chart entries), TV/film sync placements, and social contagion effects where the same song can rank #1 in one market and #40 in another based on random early variations. The augmented model also creates a paradox for talent discovery. It needs artist popularity to work, so it cannot identify breakthrough potential in unsigned artists.
 
 ## Author
 

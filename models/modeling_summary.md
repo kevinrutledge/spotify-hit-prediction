@@ -26,7 +26,7 @@ Training on 17 features (15 audio + 2 artist) jumped accuracy to 90.83%, a 5.46 
 
 ![Feature Importance: Augmented](figures/feature_importance_augmented.png)
 
-Who made the song matters more than what it sounds like. Results match literature benchmarks: 85-89% audio-only, 90-92% with artist context.
+Who made the song matters more than what it sounds like. Results match literature benchmarks: 70-88% audio-only, 90%+ with artist context.
 
 ## Model Evaluation
 
@@ -53,7 +53,7 @@ Temporal segmentation contributed 6.5 points. Artist augmentation added 5.5 poin
 
 ## Strengths & Weaknesses
 
-The 85.4% audio-only result validates research claiming 85-89% represents the acoustic feature ceiling. Temporal segmentation drove more improvement than any algorithmic choice. Random Forest with default parameters works. Hyperparameter tuning and XGBoost added no value.
+The 85.4% audio-only result validates research showing 70-88% as the acoustic feature range, with our result at the high end. Temporal segmentation drove more improvement than any algorithmic choice. Random Forest with default parameters works. Hyperparameter tuning and XGBoost added no value.
 
 The augmented model defeats its purpose for A&R (Artists & Repertoire - talent scouting) applications. Labels want to discover unknown artists before they hit. A model dependent on artist_followers can't identify breakthrough potential in unsigned acts. Songs from artists with 238-7,694 followers that still charted represent exactly the opportunities labels seek. The model missed these.
 
