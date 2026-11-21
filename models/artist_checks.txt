@@ -1,0 +1,12 @@
+python 3.12.13, scikit-learn 1.7.2, pandas 2.3.3
+12270 songs, 5873 artists, ten seeds, accuracy mean with a 95% t interval
+
+  random     audio          84.61, 95% CI 84.11 to 85.11
+  random     artist only    92.31, 95% CI 92.02 to 92.60
+  random     all seventeen  90.78, 95% CI 90.48 to 91.08
+  by artist  audio          83.94, 95% CI 83.13 to 84.74
+  by artist  artist only    80.85, 95% CI 79.44 to 82.25
+  by artist  all seventeen  89.92, 95% CI 88.82 to 91.03
+
+  hit share of the by-artist test sets: 50.7 percent, range 46.4 to 54.0
+  all seventeen, random minus by artist: 0.86, 95% CI -0.31 to 2.03

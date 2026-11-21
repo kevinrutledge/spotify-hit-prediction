@@ -1,0 +1,59 @@
+python 3.12.13, scikit-learn 1.7.2, pandas 2.3.3
+12270 songs from 2000 to 2019, permutation importance as accuracy lost, 10 shuffles each
+
+Seed 42, impurity importance, for parity with FINAL_REPORT.md (29.1, 18.3, 47.4; instrumentalness 23.7):
+  all seventeen: followers 29.08, popularity 18.30, together 47.37
+  audio: instrumentalness 23.72, next danceability 11.22
+
+A column of random numbers, one value per song, added to all seventeen at seed 42:
+  impurity share 1.77, rank 14 of 18; artist pair 45.20
+  audio features under the random column: key, mode, time_signature, sections
+  permutation importance of the random column on the test songs 0.09 points
+
+Permutation importance on the seed-42 random split's 2,454 test songs:
+  all seventeen:
+    artist_followers   8.37 points, sd 0.42
+    artist_popularity  6.87 points, sd 0.40
+    instrumentalness   5.31 points, sd 0.34
+    duration_ms        1.64 points, sd 0.21
+    loudness           1.54 points, sd 0.23
+    artist pair shuffled together 24.21 points, sd 0.73
+  audio:
+    instrumentalness   13.13 points, sd 0.86
+    loudness           5.59 points, sd 0.70
+    danceability       4.27 points, sd 0.30
+    energy             3.30 points, sd 0.46
+
+Trained on the 2000s, permutation importance on the 6,398 songs of the 2010s:
+  impurity share of the pair 40.43 (followers 25.20, popularity 15.23)
+  all seventeen:
+    artist_followers   11.23 points, sd 0.30
+    instrumentalness   3.20 points, sd 0.19
+    artist_popularity  1.47 points, sd 0.15
+    acousticness       1.08 points, sd 0.17
+    loudness           0.46 points, sd 0.19
+    artist pair shuffled together 20.73 points, sd 0.41
+  audio:
+    instrumentalness   12.61 points, sd 0.49
+    danceability       3.96 points, sd 0.12
+    acousticness       3.42 points, sd 0.23
+    loudness           3.40 points, sd 0.21
+
+Ten seeds, each its own random split of 2000-2019, mean, sd, and range, in percent or points:
+  followers impurity                             27.48  sd 1.38  range 24.75 to 29.59
+  popularity impurity                            18.40  sd 0.83  range 17.07 to 19.86
+  pair impurity                                  45.88  sd 0.93  range 44.61 to 47.94
+  instrumentalness impurity, audio               24.26  sd 0.85  range 22.66 to 25.92
+  followers permutation                          7.04  sd 0.66  range 5.87 to 8.23
+  popularity permutation                         7.57  sd 1.60  range 4.82 to 9.69
+  pair permutation                               23.67  sd 0.54  range 22.87 to 24.42
+  instrumentalness permutation, audio            12.88  sd 0.50  range 12.12 to 13.69
+  instrumentalness first by permutation, audio   100.00  sd 0.00  range 100.00 to 100.00
+
+Audio forest, errors by instrumentalness, summed over the ten seeds' test sets:
+  instrumentalness under 0.01: 17366 songs, 11753 hits; non-hits called hits 2311 of 5613, 41.2 percent; hits missed 1004 of 11753, 8.5 percent
+  instrumentalness 0.01 or more: 7174 songs, 517 hits; non-hits called hits 34 of 6657, 0.5 percent; hits missed 427 of 517, 82.6 percent
+
+Spearman correlation of followers and popularity over 12270 songs: 0.960
+Distinct values: followers 6806, popularity 96, key 12, mode 2, artist strings 5873
+Mean instrumentalness, 2000-2019: hits 0.007, non-hits 0.309

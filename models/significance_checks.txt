@@ -1,0 +1,31 @@
+python 3.12.13, scikit-learn 1.7.2, pandas 2.3.3
+
+Seed 42: stage one's 8222 test songs and stage two's 2454 share 530 songs
+
+Seed 42, the notebook's 2,454 stage-two test songs, accuracy:
+  hand-set audio, trained on 2000-2019 (9816 rows)  85.37
+  hand-set audio, trained on all decades (38652 rows)  83.09
+  hand-set audio, all decades cut to 9816 rows  82.27
+  all seventeen  90.83
+  artist features alone  92.26
+Paired on those songs, songs only the first model gets right against only the second:
+  years, 2000-2019 against all decades: 139 against 83, exact McNemar p 2.1e-04
+  artist step, all seventeen against audio: 227 against 93, exact McNemar p 4.4e-14
+  artist features alone against all seventeen: 139 against 104, exact McNemar p 2.9e-02
+95% bootstrap intervals:
+  audio accuracy: songs 83.94 to 86.76, whole artists 83.69 to 87.00, 1820 artists, 2000 draws
+  years difference: songs 1.10 to 3.42, whole artists 1.04 to 3.54, 1820 artists, 2000 draws
+  artist step difference: songs 4.07 to 6.85, whole artists 3.92 to 6.98, 1820 artists, 2000 draws
+
+Ten seeds, each its own split of 2000-2019, hand-set forest, mean and sd:
+  2000-2019                    84.61  sd 0.70
+  all decades                  82.04  sd 0.86
+  all decades, same row count  81.30  sd 0.90
+  all seventeen                90.78  sd 0.42
+  artist only                  92.31  sd 0.41
+Paired differences:
+  years, against all decades:              +2.57 points, sd 0.48, min +2.00, wins 10 of 10, t CI +2.23 to +2.91, Nadeau-Bengio CI +1.93 to +3.21
+  years, against all decades cut to size:  +3.31 points, sd 0.50, min +2.61, wins 10 of 10, t CI +2.95 to +3.66, Nadeau-Bengio CI +2.65 to +3.97
+  row count, all decades minus cut to size: +0.74 points, sd 0.65, min -0.33, wins 8 of 10, t CI +0.27 to +1.20, Nadeau-Bengio CI -0.13 to +1.60
+  artist step:                             +6.17 points, sd 0.79, min +4.93, wins 10 of 10, t CI +5.61 to +6.73, Nadeau-Bengio CI +5.12 to +7.22
+  artist only minus all seventeen:         +1.53 points, sd 0.59, min +0.33, wins 10 of 10, t CI +1.11 to +1.95, Nadeau-Bengio CI +0.74 to +2.31

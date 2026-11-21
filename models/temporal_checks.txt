@@ -1,0 +1,60 @@
+python 3.12.13, scikit-learn 1.7.2, pandas 2.3.3
+train 2000s 5872 songs, test 2010s 6398 songs, 3199 hits
+
+Seed 42, the notebook's forests, for parity with FINAL_REPORT.md (89.31, 82.89):
+  audio          accuracy 82.89, precision 79.72, recall 88.22, specificity 77.56, tp 2822 fp 718 fn 377 tn 2481, called hits 55.3 percent
+  artist only    accuracy 81.15, precision 79.25, recall 84.40, specificity 77.90, tp 2700 fp 707 fn 499 tn 2492, called hits 53.3 percent
+  all seventeen  accuracy 89.31, precision 84.92, recall 95.59, specificity 83.03, tp 3058 fp 543 fn 141 tn 2656, called hits 56.3 percent
+  all seventeen against audio: 618 songs only all seventeen gets right, 207 only audio, exact McNemar p 3.0e-48
+
+Cutoff sweep, all seventeen at seed 42 on the 2010s:
+  0.5: accuracy 89.31, precision 84.92, recall 95.59, specificity 83.03, tp 3058 fp 543 fn 141 tn 2656, called hits 56.3 percent
+  0.6: accuracy 90.26, precision 88.22, recall 92.94, specificity 87.59, tp 2973 fp 397 fn 226 tn 2802, called hits 52.7 percent
+  0.7: accuracy 89.40, precision 90.00, recall 88.65, specificity 90.15, tp 2836 fp 315 fn 363 tn 2884, called hits 49.2 percent
+
+Mean forest score by class on the 2010s, seed 42:
+  audio          non-hits 0.278, hits 0.759
+  all seventeen  non-hits 0.215, hits 0.886
+
+2010s rows whose artist string is in the 2000s data: 1466 of 6398, 22.9 percent, 99.5 percent of them with the same label
+  distinct 2010s artists 3355, of them in the 2000s 402
+  audio          repeat artists 88.95, new artists (4932 songs) 81.08
+  all seventeen  repeat artists 97.00, new artists (4932 songs) 87.02
+
+Share of 2010s non-hits called hits, all seventeen at seed 42, by artist popularity:
+  popularity 0 to 39: 49 of 1546, 3.2 percent
+  popularity 40 to 59: 176 of 1122, 15.7 percent
+  popularity 60 to 79: 294 of 507, 58.0 percent
+  popularity 80 to 100: 24 of 24, 100.0 percent
+  false alarms by new artists: 507 of 543
+
+Median artist popularity by class and decade:
+  00s: non-hits 37, hits 66
+  10s: non-hits 40, hits 75
+
+Ten forest seeds on the notebook's temporal split:
+  audio          82.42, sd 0.11, 95% CI 82.35 to 82.50, range 82.24 to 82.57
+  artist only    81.37, sd 0.22, 95% CI 81.21 to 81.53, range 80.98 to 81.68
+  all seventeen  89.39, sd 0.08, 95% CI 89.33 to 89.45, range 89.26 to 89.50
+
+Ten seeds, a forest trained on 80 percent of the 2000s, scored on its 20 percent 2000s holdout and on the 2010s:
+  holdout random, audio:
+    accuracy    in decade 85.42, across 82.14, across minus in -3.28, sd 0.72, 95% CI -3.80 to -2.77
+    recall      in decade 88.22, across 87.47, across minus in -0.75, sd 0.65, 95% CI -1.21 to -0.29
+    specificity in decade 82.62, across 76.81, across minus in -5.82, sd 1.25, 95% CI -6.71 to -4.92
+    mean score, non-hits 0.243 in decade and 0.280 across; hits 0.763 and 0.757
+  holdout random, all seventeen:
+    accuracy    in decade 90.89, across 89.43, across minus in -1.46, sd 1.10, 95% CI -2.25 to -0.68
+    recall      in decade 91.86, across 95.40, across minus in 3.54, sd 1.28, 95% CI 2.62 to 4.46
+    specificity in decade 89.92, across 83.46, across minus in -6.46, sd 1.26, 95% CI -7.36 to -5.56
+    mean score, non-hits 0.162 in decade and 0.215 across; hits 0.840 and 0.885
+  holdout by artist, audio:
+    accuracy    in decade 85.54, across 82.18, across minus in -3.36, sd 0.65, 95% CI -3.83 to -2.90
+    recall      in decade 88.12, across 87.74, across minus in -0.38, sd 1.68, 95% CI -1.58 to 0.83
+    specificity in decade 82.99, across 76.62, across minus in -6.37, sd 1.82, 95% CI -7.67 to -5.07
+    mean score, non-hits 0.241 in decade and 0.281 across; hits 0.761 and 0.756
+  holdout by artist, all seventeen:
+    accuracy    in decade 89.76, across 89.32, across minus in -0.44, sd 0.91, 95% CI -1.09 to 0.21
+    recall      in decade 91.67, across 95.25, across minus in 3.58, sd 1.15, 95% CI 2.76 to 4.41
+    specificity in decade 87.88, across 83.38, across minus in -4.50, sd 1.37, 95% CI -5.48 to -3.51
+    mean score, non-hits 0.173 in decade and 0.217 across; hits 0.838 and 0.885

@@ -1,0 +1,8 @@
+python 3.12.13, scikit-learn 1.7.2, pandas 2.3.3
+Audio forest, 200 trees at depth 25, trained on 80 percent of one decade, ten seeds:
+
+  60s to 70s: in decade 77.02, next decade 68.21, drop 8.81, 95% CI 8.19 to 9.43
+  70s to 80s: in decade 77.72, next decade 75.47, drop 2.25, 95% CI 1.36 to 3.14
+  80s to 90s: in decade 80.83, next decade 77.53, drop 3.31, 95% CI 2.75 to 3.86
+  90s to 00s: in decade 85.22, next decade 81.52, drop 3.69, 95% CI 3.02 to 4.37
+  00s to 10s: in decade 85.42, next decade 82.14, drop 3.28, 95% CI 2.77 to 3.80

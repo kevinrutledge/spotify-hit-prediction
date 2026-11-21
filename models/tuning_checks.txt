@@ -1,0 +1,37 @@
+python 3.12.13, scikit-learn 1.7.2, pandas 2.3.3, xgboost 3.1.1
+
+Seed 42, the notebook's split, for parity with FINAL_REPORT.md (85.37, 85.21, 85.04):
+  hand-set         accuracy 85.37, precision 83.08, recall 88.83, called hits 53.5 percent
+  tuned            accuracy 85.21, precision 83.08, recall 88.43, called hits 53.2 percent
+  xgboost          accuracy 85.04, precision 83.13, recall 87.94, called hits 52.9 percent
+  library default  accuracy 84.92, precision 82.99, recall 87.86, called hits 52.9 percent
+  search best {'n_estimators': 200, 'min_samples_split': 5, 'min_samples_leaf': 1, 'max_depth': 30}, cross-validated 84.90
+  hand-set against tuned: 29 songs only the hand-set gets right, 25 only the tuned, exact McNemar p 0.683
+  hand-set against xgboost: 96 songs only the hand-set gets right, 88 only the xgboost, exact McNemar p 0.606
+  hand-set against library default: 33 songs only the hand-set gets right, 22 only the library default, exact McNemar p 0.177
+
+Tree depths and training accuracy at seed 42:
+  hand-set: depth min 25, median 25, max 25; training accuracy 99.54
+  library default, no depth cap: median depth 32, range 25 to 42
+
+  seed 0: search picked {'n_estimators': 100, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_depth': 25}
+  seed 1: search picked {'n_estimators': 300, 'min_samples_split': 2, 'min_samples_leaf': 4, 'max_depth': 35}
+  seed 2: search picked {'n_estimators': 300, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_depth': 30}
+  seed 3: search picked {'n_estimators': 400, 'min_samples_split': 2, 'min_samples_leaf': 2, 'max_depth': 20}
+  seed 4: search picked {'n_estimators': 300, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_depth': 30}
+  seed 5: search picked {'n_estimators': 400, 'min_samples_split': 5, 'min_samples_leaf': 1, 'max_depth': 30}
+  seed 6: search picked {'n_estimators': 300, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_depth': 25}
+  seed 7: search picked {'n_estimators': 300, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_depth': 35}
+  seed 8: search picked {'n_estimators': 400, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_depth': 30}
+  seed 9: search picked {'n_estimators': 200, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_depth': 35}
+
+Ten seeds, each its own 20 percent split of 2000-2019, mean and sd:
+  hand-set                   84.61  sd 0.70
+  seed-42 tuned settings     84.62  sd 0.65
+  search rerun in the seed   84.53  sd 0.70
+  xgboost                    84.02  sd 0.59
+
+Paired differences against the hand-set forest, each seed on its own test set:
+  seed-42 tuned settings     +0.00 points, sd 0.20, wins 3 of 10, ties 2, t CI -0.14 to +0.15, Nadeau-Bengio CI -0.26 to +0.27
+  search rerun in the seed   -0.08 points, sd 0.25, wins 5 of 10, ties 0, t CI -0.26 to +0.10, Nadeau-Bengio CI -0.42 to +0.25
+  xgboost                    -0.59 points, sd 0.46, wins 2 of 10, ties 0, t CI -0.92 to -0.26, Nadeau-Bengio CI -1.21 to +0.02

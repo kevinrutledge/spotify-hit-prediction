@@ -1,0 +1,22 @@
+python 3.12.13, scikit-learn 1.7.2, pandas 2.3.3
+
+The notebook's stages at seed 42, for parity with FINAL_REPORT.md (78.91, 85.4, 90.8):
+  stage one   78.91  default forest, 1960-2019, test 8222 songs of all decades
+  stage two   85.37  hand-set forest, 2000-2019, test 2454 songs
+  stage three 90.83  stage two plus the two artist features
+
+Ten seeds, each drawing its own 20 percent split of 2000-2019 (2,454 songs), every row of a seed scored on that split, mean and sd:
+  default, all decades           82.11  sd 0.80
+  default, 2000-2019             84.48  sd 0.75
+  hand-set, all decades          82.04  sd 0.86
+  hand-set, 2000-2019            84.61  sd 0.70
+  hand-set, 2000-2019, artist    90.78  sd 0.42
+
+Paired differences, each seed's pair on that seed's test set:
+  training years, hand-set forest:  +2.57 points, 95% CI +2.23 to +2.91
+  training years, default forest:   +2.38 points, 95% CI +2.07 to +2.68
+  forest settings, 2000-2019:       +0.13 points, 95% CI -0.15 to +0.41
+  artist features, hand-set forest: +6.17 points, 95% CI +5.61 to +6.73
+
+Seed 42 as the notebook split it, the test set's share of the stage-one-to-two step:
+  stage one's forest on all 8222 test songs 78.91, on its 2517 test songs from 2000-2019 83.39

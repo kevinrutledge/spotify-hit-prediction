@@ -1,0 +1,5 @@
+python 3.12.13, scikit-learn 1.9.1, pandas 2.3.3
+Seed 42, the notebook's 2,454 stage-two test songs, audio features:
+  hand-set, 200 trees at depth 25                        85.04
+  the search's pick, 200 trees at depth 30, min split 5  85.45
+  library default                                        84.76
