@@ -1,0 +1,56 @@
+{
+  "source": "https://www.kaggle.com/datasets/theoverman/the-spotify-hit-predictor-dataset",
+  "download_command": "kaggle datasets download -d theoverman/the-spotify-hit-predictor-dataset -p data --unzip",
+  "total_tracks": 41106,
+  "total_hits": 20553,
+  "files": [
+    {
+      "filename": "dataset-of-60s.csv",
+      "decade": "60s",
+      "rows": 8642,
+      "hits": 4321,
+      "bytes": 1368443,
+      "sha256": "06c5a1340372e4623377b79d4626fbb4e6f79ec8d1ae207e0cc466fc5ddfa652"
+    },
+    {
+      "filename": "dataset-of-70s.csv",
+      "decade": "70s",
+      "rows": 7766,
+      "hits": 3883,
+      "bytes": 1219776,
+      "sha256": "978526cb06679e4d5187e4a0ef3cfe95418c7330d1a7271822333bc8d36658ae"
+    },
+    {
+      "filename": "dataset-of-80s.csv",
+      "decade": "80s",
+      "rows": 6908,
+      "hits": 3454,
+      "bytes": 1074818,
+      "sha256": "9ace31fe7cf814c1637a0bed1ed77e25b475e1bf292a942ccec41905b22850a0"
+    },
+    {
+      "filename": "dataset-of-90s.csv",
+      "decade": "90s",
+      "rows": 5520,
+      "hits": 2760,
+      "bytes": 856926,
+      "sha256": "aeeed288dc138c8ef7ef3da8fcbf23d2c0e72afd4067baf40804d8f129196235"
+    },
+    {
+      "filename": "dataset-of-00s.csv",
+      "decade": "00s",
+      "rows": 5872,
+      "hits": 2936,
+      "bytes": 909258,
+      "sha256": "def18a104f77cdecfb5c86d1d0bf2e7c9dc3bcead0bc5864b99b26aaab689a1b"
+    },
+    {
+      "filename": "dataset-of-10s.csv",
+      "decade": "10s",
+      "rows": 6398,
+      "hits": 3199,
+      "bytes": 987053,
+      "sha256": "a76c3d334ac4a65690f6ad407279ffcec5819997d800377f33f4cd36fe3917b7"
+    }
+  ]
+}
