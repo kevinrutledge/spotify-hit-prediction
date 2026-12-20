@@ -45,7 +45,11 @@ Training an audio-only Random Forest on 80% of decade `t` (10 seeds) and scoring
 
 Across the six decades, mean `acousticness` drops from `0.616` (1960s) to `0.214` (2000s), mean `loudness` rises from `-12.03` dB to `-7.45` dB, and mean `energy` climbs from `0.445` to `0.695`. The sharpest transfer drop occurs at `60s -> 70s` (-9.04 pts), coinciding with the largest drop in acousticness (`0.616` to `0.434`). From the 1970s onward, decade-to-decade transfer loses 2.4 to 3.6 percentage points.
 
-![Forward-Chaining Accuracy and Acoustic Drift](figures/forward_chaining_drift.png)
+<p align="center">
+  <img src="figures/forward_chaining_drift.png" alt="Forward-chaining accuracy across decades alongside mean acousticness, loudness, and energy drift" width="800" />
+  <br />
+  <em>Fig. 1. Audio Random Forest accuracy on in-decade holdouts vs. next-decade transfer (1960s through 2010s) alongside acoustic feature drift across decades.</em>
+</p>
 
 ## 3. Why Audio Reaches ~82–84% on This Dataset
 
@@ -69,7 +73,11 @@ Peer-reviewed audio-only hit prediction studies on homogeneous commercial releas
 
 The model separates non-commercial instrumental catalog tracks from vocal pop tracks with high confidence, while struggling to separate charting vocal singles from non-charting vocal tracks.
 
-![Audio Permutation Importance and Slice Error Concentration](figures/audio_signal_and_slices.png)
+<p align="center">
+  <img src="figures/audio_signal_and_slices.png" alt="Permutation importance of audio features against random noise control and error rates across instrumental vs. vocal slices" width="800" />
+  <br />
+  <em>Fig. 2. Permutation importance across 10 seeds against a random noise control (left) and accuracy vs. false-positive rate across instrumental and vocal slices (right).</em>
+</p>
 
 ## 4. Post-Hoc Artist Metadata Leakage Diagnostic
 
@@ -88,7 +96,11 @@ Two distinct leakage mechanisms appear:
    - **Repeat artists carry persistent labels:** `1,466` of `6,398` 2010s tracks (`22.91%`, spanning `402` of `3,355` distinct 2010s artists) belong to artists present in the 2000s data, and **99.45%** share the exact same binary chart label. The 17-feature model scores **96.86%** on repeat artists vs. **87.31%** on unseen 2010s artists (`88.74%` vs. `80.76%` for audio only).
    - **False positives track 2025 fame:** Among the `3,199` 2010s non-hits, the 17-feature model's false-positive rate climbs monotonically with 2025 Spotify `artist_popularity`: `3.10%` (`48/1,546`) for popularity `0–39`, `14.88%` (`167/1,122`) for `40–59`, `56.80%` (`288/507`) for `60–79`, and **100.00%** (`24/24`) for `80–100`. Of `527` total false alarms at threshold `0.5`, `490` come from unseen 2010s artists.
 
-![2000s to 2010s Repeat vs Unseen Artists and Popularity False-Positive Bias](figures/post_hoc_popularity_bias.png)
+<p align="center">
+  <img src="figures/post_hoc_popularity_bias.png" alt="2000s to 2010s repeat vs. unseen artist accuracy and false-positive rate rising with 2025 Spotify artist popularity" width="800" />
+  <br />
+  <em>Fig. 3. Accuracy split across repeat vs. unseen 2010s artists and monotonic false-positive growth on 2010s non-hits binned by 2025 Spotify artist popularity.</em>
+</p>
 
 Threshold calibration on the 2010s predictions confirms that the default `0.5` cutoff skews toward positive predictions (`55.97%` called hits vs. `50.00%` base rate):
 
