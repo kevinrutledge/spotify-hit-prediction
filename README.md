@@ -9,7 +9,11 @@ Reproducible benchmarks on the 41,106-track Billboard Hot 100 Spotify dataset (1
 3. **Post-hoc Spotify artist metadata leaks future fame and memorizes artists.** Fetching `artist_popularity` and `artist_followers` from the Spotify API years after chart release yields **92.31%** accuracy with those two columns alone on random splits, beating all 17 features (**90.80%**). Holding out whole artists drops the two-feature model by **11.46 percentage points** to **80.85%** (Nadeau–Bengio CI -13.86 to -9.06), below audio only (**83.91%**). On the 2000s-to-2010s split, 100% (`24/24`) of 2010s non-hits from artists with 2025 popularity 80+ trigger false positives.
 4. **Audio accuracy on this dataset relies heavily on vocal vs. instrumental separation.** `instrumentalness` ranks first by permutation importance on 10 of 10 seeds (**12.89** percentage points lost when shuffled, vs. **0.03** points for a random noise control). Tracks with `instrumentalness >= 0.01` are 92.8% non-hits, whereas vocal tracks (`< 0.01`) carry a **41.23%** false-positive rate among non-hits.
 
-![Random vs. By-Artist Holdout](docs/figures/decision_time_vs_leakage.png)
+<p align="center">
+  <img src="docs/figures/decision_time_vs_leakage.png" alt="Random split vs. grouped artist holdout accuracy comparing audio features and post-hoc Spotify artist metadata" width="800" />
+  <br />
+  <em>Fig. 1. Accuracy across random 80/20 splits, grouped artist holdouts, and 2000s to 2010s transfer for pre-release audio vs. post-hoc Spotify artist metadata (10 seeds, 95% t CI).</em>
+</p>
 
 ## Benchmark Summary
 
